@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-05-04T08:04:01.308661",
+  "dataset_statistics": {
+    "total_patents": 9454161,
+    "total_inventors": 24141908,
+    "total_companies": 31089,
+    "total_relationships": 24035419
+  },
+  "top_10_inventors": [
+    {
+      "inventor_id": "fl:sh_ln:yamazaki-59",
+      "name": "Yamazaki",
+      "patent_count": 6787
+    },
+    {
+      "inventor_id": "fl:ki_ln:silverbrook-1",
+      "name": "Silverbrook",
+      "patent_count": 4778
+    },
+    {
+      "inventor_id": "fl:ta_ln:luo-5",
+      "name": "Luo",
+      "patent_count": 4490
+    },
+    {
+      "inventor_id": "fl:jo_ln:ive-4",
+      "name": "Ive",
+      "patent_count": 2947
+    },
+    {
+      "inventor_id": "fl:ju_ln:li-39",
+      "name": "Li",
+      "patent_count": 2881
+    },
+    {
+      "inventor_id": "fl:ka_ln:cheng-84",
+      "name": "Cheng",
+      "patent_count": 2835
+    },
+    {
+      "inventor_id": "fl:fr_ln:shelton-6",
+      "name": "Shelton",
+      "patent_count": 2723
+    },
+    {
+      "inventor_id": "fl:pe_ln:gaal-1",
+      "name": "Gaal",
+      "patent_count": 2554
+    },
+    {
+      "inventor_id": "fl:du_ln:kerr-1",
+      "name": "Kerr",
+      "patent_count": 2534
+    },
+    {
+      "inventor_id": "fl:ba_ln:andre-6",
+      "name": "Andre",
+      "patent_count": 2478
+    }
+  ],
+  "top_10_companies": [
+    {
+      "name": "Samsung Display Co., Ltd.",
+      "patent_count": 1911
+    },
+    {
+      "name": "International Business Machines Corporation",
+      "patent_count": 1782
+    },
+    {
+      "name": "Canon Kabushiki Kaisha",
+      "patent_count": 1026
+    },
+    {
+      "name": "Sony Group Corporation",
+      "patent_count": 719
+    },
+    {
+      "name": "Fujitsu Limited",
+      "patent_count": 642
+    },
+    {
+      "name": "Kabushiki Kaisha Toshiba",
+      "patent_count": 594
+    },
+    {
+      "name": "Intel Corporation",
+      "patent_count": 579
+    },
+    {
+      "name": "Hitachi, Ltd.",
+      "patent_count": 577
+    },
+    {
+      "name": "Mitsubishi Electric Corporation",
+      "patent_count": 546
+    },
+    {
+      "name": "General Electric Company",
+      "patent_count": 537
+    }
+  ],
+  "top_countries": [
+    {
+      "country": "US",
+      "inventor_count": 92080,
+      "total_patents": 2421375
+    }
+  ],
+  "patents_per_year": [
+    {
+      "year": 2025,
+      "patent_count": 10000
+    },
+    {
+      "year": 2024,
+      "patent_count": 10000
+    },
+    {
+      "year": 2023,
+      "patent_count": 10000
+    },
+    {
+      "year": 2022,
+      "patent_count": 10000
+    },
+    {
+      "year": 2021,
+      "patent_count": 10000
+    },
+    {
+      "year": 2020,
+      "patent_count": 10000
+    },
+    {
+      "year": 2019,
+      "patent_count": 10000
+    },
+    {
+      "year": 2018,
+      "patent_count": 10000
+    },
+    {
+      "year": 2017,
+      "patent_count": 10000
+    },
+    {
+      "year": 2016,
+      "patent_count": 10000
+    },
+    {
+      "year": 2015,
+      "patent_count": 10000
+    },
+    {
+      "year": 2014,
+      "patent_count": 10000
+    },
+    {
+      "year": 2013,
+      "patent_count": 10000
+    },
+    {
+      "year": 2012,
+      "patent_count": 10000
+    },
+    {
+      "year": 2011,
+      "patent_count": 10000
+    },
+    {
+      "year": 2010,
+      "patent_count": 10000
+    },
+    {
+      "year": 2009,
+      "patent_count": 10000
+    },
+    {
+      "year": 2008,
+      "patent_count": 10000
+    },
+    {
+      "year": 2007,
+      "patent_count": 10000
+    },
+    {
+      "year": 2006,
+      "patent_count": 10000
+    }
+  ],
+  "inventor_company_collaborations": [
+    {
+      "inventor_id": "fl:sh_ln:yamazaki-59",
+      "inventor_name": "Yamazaki",
+      "company": "Semiconductor Energy Laboratory Co., Ltd.",
+      "collaboration_count": 75
+    },
+    {
+      "inventor_id": "fl:ta_ln:luo-5",
+      "inventor_name": "Luo",
+      "company": "Qualcomm Incorporated",
+      "collaboration_count": 69
+    },
+    {
+      "inventor_id": "fl:ki_ln:silverbrook-1",
+      "inventor_name": "Silverbrook",
+      "company": "Silverbrook Research Pty Ltd",
+      "collaboration_count": 48
+    },
+    {
+      "inventor_id": "fl:ju_ln:li-39",
+      "inventor_name": "Li",
+      "company": "Qualcomm Incorporated",
+      "collaboration_count": 36
+    },
+    {
+      "inventor_id": "fl:pe_ln:gaal-1",
+      "inventor_name": "Gaal",
+      "company": "Qualcomm Incorporated",
+      "collaboration_count": 31
+    },
+    {
+      "inventor_id": "fl:wa_ln:chen-107",
+      "inventor_name": "Chen",
+      "company": "Qualcomm Incorporated",
+      "collaboration_count": 29
+    },
+    {
+      "inventor_id": "fl:sa_ln:seo-60",
+      "inventor_name": "Seo",
+      "company": "Semiconductor Energy Laboratory Co., Ltd.",
+      "collaboration_count": 26
+    },
+    {
+      "inventor_id": "fl:ha_ln:seo-57",
+      "inventor_name": "Seo",
+      "company": "Lg Electronics Inc.",
+      "collaboration_count": 24
+    },
+    {
+      "inventor_id": "fl:xi_ln:zhang-212",
+      "inventor_name": "Zhang",
+      "company": "Qualcomm Incorporated",
+      "collaboration_count": 24
+    },
+    {
+      "inventor_id": "fl:ka_ln:cheng-84",
+      "inventor_name": "Cheng",
+      "company": "International Business Machines Corporation",
+      "collaboration_count": 23
+    }
+  ]
+}
