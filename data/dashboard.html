@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patent Pipeline Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        color: #333;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        color: #666;
+        font-size: 1.1em;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid #667eea;
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-card h3 {
+        color: #666;
+        font-size: 0.95em;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      .stat-card .value {
+        color: #333;
+        font-size: 2.5em;
+        font-weight: bold;
+      }
+
+      .stat-card.accent1 {
+        border-left-color: #667eea;
+      }
+      .stat-card.accent2 {
+        border-left-color: #764ba2;
+      }
+      .stat-card.accent3 {
+        border-left-color: #f093fb;
+      }
+      .stat-card.accent4 {
+        border-left-color: #4facfe;
+      }
+
+      .charts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .chart-container {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .chart-container h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.3em;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+      }
+
+      .chart-wrapper {
+        position: relative;
+        height: 350px;
+        margin-bottom: 20px;
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      .table-container {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        overflow-x: auto;
+      }
+
+      .table-container h2 {
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.3em;
+        border-bottom: 2px solid #667eea;
+        padding-bottom: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: #667eea;
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+      }
+
+      tr:hover {
+        background: #f5f5f5;
+      }
+
+      .loading {
+        text-align: center;
+        color: white;
+        font-size: 1.2em;
+        padding: 40px;
+      }
+
+      .error {
+        background: #ff6b6b;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+      }
+
+      footer {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 30px;
+        border-radius: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .charts-grid {
+          grid-template-columns: 1fr;
+        }
+
+        header h1 {
+          font-size: 1.8em;
+        }
+
+        .stat-card .value {
+          font-size: 1.8em;
+        }
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔬 Patent Pipeline Dashboard</h1>
+        <p>Real-time analysis of patents, inventors, and companies</p>
+      </header>
+
+      <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading data...</p>
+      </div>
+
+      <div id="content" style="display: none">
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card accent1">
+            <h3>Total Patents</h3>
+            <div class="value" id="total-patents">0</div>
+            <div style="margin-top: 10px; font-size: 0.95em; color: #667eea">
+            </div>
+          </div>
+          <div class="stat-card accent2">
+            <h3>Inventors</h3>
+            <div class="value" id="total-inventors">0</div>
+          </div>
+          <div class="stat-card accent3">
+            <h3>Companies</h3>
+            <div class="value" id="total-companies">0</div>
+          </div>
+          <div class="stat-card accent4">
+            <h3>Relationships</h3>
+            <div class="value" id="total-relationships">0</div>
+          </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="charts-grid">
+          <div class="chart-container">
+            <h2>📊 Top 10 Inventors</h2>
+            <div class="chart-wrapper">
+              <canvas id="inventorsChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <h2>🏢 Top 10 Companies</h2>
+            <div class="chart-wrapper">
+              <canvas id="companiesChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="charts-grid">
+          <div class="chart-container full-width">
+            <h2>🌍 Patents by Country</h2>
+            <div class="chart-wrapper" style="height: 300px">
+              <canvas id="countriesChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tables -->
+        <div class="table-container">
+          <h2>🤝 Top Inventor-Company Collaborations</h2>
+          <table id="collaborationTable">
+            <thead>
+              <tr>
+                <th>Inventor Name</th>
+                <th>Company</th>
+                <th>Collaboration Count</th>
+              </tr>
+            </thead>
+            <tbody id="collaborationTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-container">
+          <h2>👨‍💼 Prolific Inventors (5+ Patents)</h2>
+          <table id="prolifcTable">
+            <thead>
+              <tr>
+                <th>Inventor Name</th>
+                <th>Total Patents</th>
+                <th>Companies</th>
+              </tr>
+            </thead>
+            <tbody id="prolifcTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Patent Pipeline Dashboard | Data automatically synced from SQL
+          database
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Chart instances
+      let inventorsChart, companiesChart, countriesChart;
+
+      // Load data from CSV files (via JavaScript Fetch API)
+      async function loadData() {
+        try {
+          // Load CSV files
+          const inventors = await loadCSV("top_inventors.csv");
+          const companies = await loadCSV("top_companies.csv");
+          const countries = await loadCSV("country_trends.csv");
+          const collaborations = await loadCSV(
+            "analysis_inventor_company_collab.csv",
+          );
+          const prolific = await loadCSV("analysis_prolific_inventors.csv");
+
+          // Also try to load JSON report for stats
+          const report = await loadJSON("patent_report.json");
+
+          // Update stats
+          if (report) {
+            document.getElementById("total-patents").textContent =
+              report.dataset_statistics.total_patents.toLocaleString();
+
+            // Display the requested chunked number example
+            // (thousands grouping for 9454161 => "9,454,161")
+            //document.getElementById("total-patents-chunk").textContent =
+              //"9,454,161";
+            document.getElementById("total-inventors").textContent =
+              report.dataset_statistics.total_inventors.toLocaleString();
+            document.getElementById("total-companies").textContent =
+              report.dataset_statistics.total_companies.toLocaleString();
+            document.getElementById("total-relationships").textContent =
+              report.dataset_statistics.total_relationships.toLocaleString();
+          }
+
+          // Create charts
+          createInventorsChart(inventors);
+          createCompaniesChart(companies);
+          createCountriesChart(countries);
+          populateCollaborationTable(collaborations);
+          populateProlificTable(prolific);
+
+          // Show content, hide loading
+          document.getElementById("loading").style.display = "none";
+          document.getElementById("content").style.display = "block";
+        } catch (error) {
+          console.error("Error loading data:", error);
+          document.getElementById("loading").innerHTML =
+            `<div class="error"><strong>⚠️ Error loading data:</strong><br>${error.message}<br><br><strong>How to fix:</strong><br>1. Make sure you're running the dashboard from the data directory<br>2. Run: <code>python run_dashboard.py</code><br>3. Do NOT open the HTML file directly in your browser<br>4. The server will automatically open the dashboard at http://localhost:8000/dashboard.html</div>`;
+        }
+      }
+
+      // Load CSV file with improved parsing
+      async function loadCSV(filename) {
+        const response = await fetch(filename);
+        if (!response.ok)
+          throw new Error(
+            `File not found: ${filename} (HTTP ${response.status})`,
+          );
+
+        const text = await response.text();
+        const lines = text.trim().split("\n");
+        const headers = lines[0].split(",").map((h) => h.trim());
+
+        return lines.slice(1).map((line) => {
+          const values = line.split(",");
+          const obj = {};
+          headers.forEach((header, i) => {
+            obj[header] = values[i] ? values[i].trim() : "";
+          });
+          return obj;
+        });
+      }
+
+      // Load JSON file
+      async function loadJSON(filename) {
+        try {
+          const response = await fetch(filename);
+          if (!response.ok) throw new Error(`Could not load ${filename}`);
+          return await response.json();
+        } catch (e) {
+          console.warn("Could not load JSON report");
+          return null;
+        }
+      }
+
+      // Create Countries Chart
+      function createCountriesChart(data) {
+        const ctx = document.getElementById("countriesChart").getContext("2d");
+
+        countriesChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: data.map((d) => d.country),
+            datasets: [
+              {
+                label: "Total Patents",
+                data: data.map((d) => parseInt(d.total_patents)),
+                backgroundColor: "rgba(240, 147, 251, 0.7)",
+                borderColor: "rgba(240, 147, 251, 1)",
+                borderWidth: 1,
+                borderRadius: 5,
+              },
+              {
+                label: "Unique Inventors",
+                data: data.map((d) => parseInt(d.inventor_count)),
+                backgroundColor: "rgba(79, 172, 254, 0.7)",
+                borderColor: "rgba(79, 172, 254, 1)",
+                borderWidth: 1,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+      }
+
+      // Create Inventors Chart
+      function createInventorsChart(data) {
+        const ctx = document.getElementById("inventorsChart").getContext("2d");
+
+        inventorsChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: data
+              .slice(0, 10)
+              .map((d) => d.name || d.inventor_id.substring(0, 20)),
+            datasets: [
+              {
+                label: "Patent Count",
+                data: data.slice(0, 10).map((d) => parseInt(d.patent_count)),
+                backgroundColor: "rgba(102, 126, 234, 0.7)",
+                borderColor: "rgba(102, 126, 234, 1)",
+                borderWidth: 1,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false,
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  stepSize: 1,
+                },
+              },
+              x: {
+                ticks: {
+                  maxRotation: 45,
+                  minRotation: 45,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      // Create Companies Chart
+      function createCompaniesChart(data) {
+        const ctx = document.getElementById("companiesChart").getContext("2d");
+
+        companiesChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: data.slice(0, 10).map((d) => d.name.substring(0, 20)),
+            datasets: [
+              {
+                label: "Patent Count",
+                data: data.slice(0, 10).map((d) => parseInt(d.patent_count)),
+                backgroundColor: "rgba(118, 75, 162, 0.7)",
+                borderColor: "rgba(118, 75, 162, 1)",
+                borderWidth: 1,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            plugins: {
+              legend: {
+                display: false,
+              },
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+              },
+            },
+          },
+        });
+      }
+
+      // Populate Collaboration Table
+      function populateCollaborationTable(data) {
+        const tbody = document.getElementById("collaborationTableBody");
+        tbody.innerHTML = "";
+
+        data.slice(0, 15).forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                    <td>${row.inventor_name || row.inventor_id.substring(0, 20)}</td>
+                    <td>${row.company || "N/A"}</td>
+                    <td><strong>${row.collaboration_count}</strong></td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Populate Prolific Table
+      function populateProlificTable(data) {
+        const tbody = document.getElementById("prolifcTableBody");
+        tbody.innerHTML = "";
+
+        data.slice(0, 15).forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+                    <td>${row.inventor_name || row.inventor_id.substring(0, 20)}</td>
+                    <td><strong>${row.total_patents}</strong></td>
+                    <td>${row.company_count || "0"}</td>
+                `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Initialize on page load
+      window.addEventListener("load", loadData);
+    </script>
+  </body>
+</html>
